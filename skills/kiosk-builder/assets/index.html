@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Shift change | Kiosk Builder demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e2326;color:#faf5df;font-family:Arial,sans-serif}
+main{width:100vw;height:100vh;display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(2,minmax(0,1fr));gap:4vw;padding:2.5vw}
+section{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2vw 2.4vw;border-radius:1.4vw;background:#183639}
+section:first-child{background:transparent}
+small,button{font:bold 1.32vw monospace;letter-spacing:.04em}
+small{color:#9ee6cd}
+h1,h2,p{margin:0}
+h1{font-size:5vw;letter-spacing:-.05em;line-height:1.01;margin-top:1.6vw}
+h2{font-size:3vw;line-height:1.1;letter-spacing:-.03em;margin:1vw 0}
+p{font-size:1.9vw;line-height:1.25}
+section:nth-child(2){background:#ffbc68;align-items:center}
+svg{height:13vw;width:32vw}
+section:last-child{background:#bdeace;color:#102729}
+section:last-child small{color:#224940}
+nav{display:flex;gap:.7vw;margin-top:1vw}
+button{border:.12vw solid;background:transparent;color:inherit;border-radius:2vw;padding:.42vw 1vw;cursor:pointer}
+button:focus-visible{outline:.25vw solid #175aea}
+</style>
+<main>
+<section><small id="position"></small><h1 id="headline"></h1></section>
+<section aria-hidden="true">
+<svg viewBox="0 0 400 160" fill="none" stroke="#102729" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<g id="drawing"><rect x="130" y="15" width="140" height="130" rx="12"/><path d="M167 50h64M167 80h43M167 110h24M25 80h76L72 51m29 29L72 109M300 80h74l-29-29m29 29-29 29"/></g>
+<g id="check" style="display:none"><circle cx="200" cy="80" r="70"/><path d="M165 79l25 26 47-52M40 80h52m216 0h52"/></g>
+</svg>
+</section>
+<section><small>EXAMPLE SHIFT NOTE</small><h2 id="context"></h2><p id="detail"></p></section>
+<section><small>YOUR NEXT STEP</small><h2 id="action"></h2>
+<nav aria-label="Slide controls"><button id="prev">← Back</button><button id="pause">Pause</button><button id="next">Next →</button></nav></section>
+</main>
+<script>
+const slides=[
+  ['Leave a clear handoff.', 'Line 3 • 14:30', 'The next order needs blue labels. One roll is left at the station.', 'Write down what changed.'],
+  ['Close the loop.', 'Packing • 14:45', 'Sam will bring two rolls before the next order starts.', 'Confirm who owns the next step.']
+]
+const intervalMs=20000
+const el=id=>document.getElementById(id)
+let current=0, timer, paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function show(step){
+  clearTimeout(timer)
+  current=(current+step+slides.length)%slides.length
+  el('position').textContent='SHIFT CHANGE  /  DEMO  '+(current+1)+' OF '+slides.length
+  ;['headline','context','detail','action'].forEach((id,i)=>el(id).textContent=slides[current][i])
+  el('drawing').style.display=current%2?'none':''
+  el('check').style.display=current%2?'':'none'
+  el('pause').textContent=paused?'Resume':'Pause'
+  if(!paused) timer=setTimeout(()=>show(1),intervalMs)
+}
+el('prev').onclick=()=>show(-1)
+el('next').onclick=()=>show(1)
+el('pause').onclick=()=>{paused=!paused;show(0)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight') show(1)
+  if(e.key==='ArrowLeft') show(-1)
+  if(e.key===' ' && e.target.tagName!=='BUTTON'){e.preventDefault();el('pause').click()}
+})
+show(0)
+</script>
+</html>
