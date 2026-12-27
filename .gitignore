@@ -1,0 +1,6 @@
+*.json
+*.mbox
+*.eml
+.env*
+__pycache__/
+.netlify/

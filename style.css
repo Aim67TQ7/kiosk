@@ -1,0 +1,81 @@
+@font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{font:14px Inter,system-ui,sans-serif;color:#172c2b;--line:#e3e8e5;--mute:#607471;--green:#096e58}
+body{margin:0;display:grid;grid-template-columns:clamp(204px,17vw,265px) clamp(320px,28vw,445px) 1fr;height:100dvh;background:white}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a,.row{cursor:pointer}
+button,a{border:0;border-radius:8px;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 11px;font-size:13px;font-weight:540;text-decoration:none;color:inherit}
+button:hover,a:hover{background:#edf2f0}
+svg{width:18px;height:18px;flex:none;vertical-align:middle}
+aside{background:#102f2e;color:#d6e6e1;padding:24px 14px 18px;display:flex;flex-direction:column;overflow:auto}
+.brand{display:flex;align-items:center;gap:9px;font-size:21px;letter-spacing:-1px;color:white;padding:0 10px 36px;font-weight:640}
+.brand svg{width:32px;height:32px;color:#abebc9}
+aside button,aside a{width:100%;justify-content:flex-start;padding:11px 12px;gap:12px;margin-bottom:3px;font-weight:475;font-size:14px}
+aside button:hover,aside a:hover,aside .on{background:#254744;color:#fff}
+aside .on{background:#305652;color:#e3fff2}
+aside button span:last-child{margin-left:auto;font-size:12px}
+aside h3{font-size:10px;letter-spacing:1.45px;text-transform:uppercase;color:#97b6b0;margin:25px 12px 11px}
+.bottom{margin-top:auto;padding-top:25px}
+.account{border-top:1px solid #34514f;margin:15px 5px 0;padding:17px 6px 0;display:flex;align-items:center;gap:12px;font-weight:560}
+.account small{display:block;font-weight:420;color:#a8c4be;margin-top:4px}
+.channel{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:5px;width:20px;height:20px;flex:none}
+.channel svg{width:16px;height:16px}
+.mailbox,main{min-width:0;display:flex;flex-direction:column;min-height:0}
+.mailbox{border-right:1px solid var(--line)}
+header{min-height:72px;padding:0 22px;display:flex;align-items:center;gap:7px}
+h1{font-size:21px;letter-spacing:-.7px;font-weight:655;margin:0 auto 0 0}
+#sort{color:var(--mute);padding:7px;font-size:12px}
+#sort svg{width:15px}
+#lookup{display:flex;align-items:center;gap:9px;margin:0 20px 16px;padding:10px 12px;background:#f4f6f5;border:1px solid #e9eeea;border-radius:9px;color:#637270}
+#query{outline:none;width:100%;border:none;background:none;font-size:13px}
+#lookup:focus-within{outline:2px solid var(--green)}
+#list,.scroll{overflow:auto;flex:1}
+.row{width:100%;display:block;text-align:left;padding:19px 22px;border-radius:0;border-top:1px solid var(--line);font-size:13px}
+.row.selected{background:#eaf5ef;box-shadow:inset 3px 0 var(--green)}
+.flex{display:flex;align-items:center;gap:8px}
+.row .flex{margin-bottom:9px}
+.row strong,.row .preview,.from{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row strong{font-weight:640;font-size:14px;letter-spacing:-.2px}
+.from{font-weight:530;font-size:12px}
+time,.sub,.preview{color:var(--mute);font-size:12px;font-weight:425}
+time{margin-left:auto;white-space:nowrap;font-size:11px}
+.preview{margin-top:6px;font-size:13px}
+.high{color:#a54c22;background:#ffebd9;border-radius:5px;font-weight:600;font-size:10px;padding:3px 6px}
+main header{border-bottom:1px solid var(--line);justify-content:flex-end;flex-wrap:wrap}
+main header button{font-size:12px;color:#405451}
+main header button svg{width:16px}
+button.solid,.solid{background:var(--green);color:white}
+.solid:hover{background:#095442}
+.scroll{padding:30px clamp(22px,3vw,66px) 64px}
+.content{max-width:850px;margin:auto}
+h2{font-size:clamp(23px,2vw,32px);letter-spacing:-.85px;margin:0 0 12px;line-height:1.18}
+.summary{margin:24px 0 26px;padding:18px 20px;background:#eff8f3;border:1px solid #d5eae0;border-radius:12px}
+.summary strong{color:#13664e;font-weight:650;font-size:13px}
+.summary p{font-size:14px;line-height:1.6;margin:10px 0;color:#234940}
+.summary small{font-size:12px;color:#45655b}
+.summary button{margin-left:auto;padding:4px;color:#176750;font-size:12px}
+article{padding:18px 0;border-bottom:1px solid var(--line)}
+article p{margin:8px 0 0 46px;white-space:pre-wrap;line-height:1.6;font-size:14px;color:#344443}
+article .flex{gap:10px}
+.avatar{background:#e1e9fb;color:#344f84;font-weight:630;border-radius:50%;width:36px;height:36px;display:inline-grid;place-items:center;flex:none;font-size:12px}
+.c1{color:#76512b;background:#ffedce}.c2{color:#665184;background:#eee6fb}.c3{color:#135741;background:#c5e9da}
+article strong{font-size:14px;font-weight:620}
+article .sub{display:flex;align-items:center;gap:4px}
+.reply{margin-top:24px;padding:16px;border:1px solid #cad7d2;border-radius:12px}
+textarea,dialog input,select{width:100%;padding:10px;border:1px solid #cddad5;border-radius:7px;background:white}
+textarea{display:block;resize:vertical;border:0;margin:8px 0;line-height:1.55;padding:6px 0;min-height:84px}
+.reply .flex,.actions{flex-wrap:wrap}
+.reply .solid{margin-left:auto}
+dialog{border:1px solid var(--line);border-radius:18px;color:inherit;width:min(460px,95vw);padding:30px;box-shadow:0 20px 60px #09272322}
+dialog::backdrop{background:#0b28294d}
+dialog form{float:right}
+dialog p,.empty{color:var(--mute);line-height:1.6}
+dialog button{margin-top:8px}
+dialog select{margin-bottom:8px}
+#close{font-size:23px;padding:0 6px;margin:0}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#142e2c;color:white;padding:12px 18px;border-radius:10px;box-shadow:0 6px 20px #14322830;z-index:5}
+#toast:empty,.mobile{display:none}
+.empty{padding:30px}
+.content{overflow-wrap:anywhere}
+@media(max-width:1080px){body{grid-template-columns:310px 1fr}aside{display:none;position:fixed;inset:0 auto 0 0;width:260px;z-index:4;box-shadow:15px 0 60px #122e3040}body.menu aside{display:flex}.mobile{display:inline-flex}.brand button{width:auto;margin-left:auto}.back{display:none}header{padding:0 12px}}
+@media(max-width:760px){body{display:block}.mailbox,main{height:100dvh}body:not(.reading) main,body.reading .mailbox{display:none}.back{display:inline-flex;margin-right:auto}main header{gap:2px;min-height:60px}main header button{padding:8px}main header button svg{display:none}.back svg{display:block}.scroll{padding:24px 17px 60px}article p{margin-left:0}.sub{flex-wrap:wrap}.summary{padding:13px}article .sub{font-size:0}.reply .solid{margin-left:0}}

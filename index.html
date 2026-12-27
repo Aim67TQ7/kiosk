@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:11434; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Postomega · Unified inbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side"></aside>
+<div class="mailbox">
+<header><button data-op="menu" class="mobile" aria-label="Show folders"></button><h1 id="view"></h1><button data-op="sort" id="sort"></button></header>
+<label id="lookup"><input type="search" id="query" placeholder="Search conversations" aria-label="Search conversations"></label>
+<div id="list"></div>
+</div>
+<main></main>
+<dialog><form method="dialog"><button aria-label="Close" id="close">×</button></form><div id="modal"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="assets/icons.js"></script>
+<script src="demo.js"></script>
+<script src="intelligence.js"></script>
+<script src="app.js"></script>
+</body></html>
