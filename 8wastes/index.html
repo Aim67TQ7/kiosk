@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The 8 Wastes — Know the Enemy</title>
+<title>The 8 Wastes + The Ninth Waste | The Handoff</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -378,6 +378,64 @@
   }
   .action-list.spot li::before { content: '●'; position: absolute; left: 0; color: #fbbf24; font-size: 8px; top: 5px; }
   .action-list.fix li::before  { content: '●'; position: absolute; left: 0; color: #34d399; font-size: 8px; top: 5px; }
+
+  /* A proposed extension. Keep the eight DOWNTIME categories intact. */
+  .handoff-link {
+    margin-top: 4vh;
+    font: 600 clamp(16px, 1.4vw, 24px) system-ui, sans-serif;
+    color: #5eead4;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+  .slide-handoff {
+    --waste-color: #5eead4;
+    font-size: min(1.55vw, 2.85vh);
+    line-height: 1.35;
+  }
+  .slide-handoff .waste-sidebar {
+    background: linear-gradient(160deg, #0d9488, #064e49);
+    width: 16vw;
+    min-width: 0;
+    padding: 0;
+  }
+  .slide-handoff .waste-big-letter { font-size: 10vw; }
+  .slide-handoff .waste-letter-front { font-size: 8vw; }
+  .slide-handoff .waste-name-sidebar { font-size: 1.35vw; }
+  .slide-handoff .waste-main {
+    justify-content: center;
+    padding: 0 max(5vw, 72px) 0 4vw;
+    gap: 1.1em;
+  }
+  .slide-handoff h2 { font-size: 2.5em; letter-spacing: -0.045em; line-height: 1.12; }
+  .slide-handoff p { color: #cecedb; }
+  .slide-handoff .env-label, .slide-handoff .action-label {
+    font-size: 0.7em;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5em;
+  }
+  .slide-handoff .env-grid { gap: 2.2em; margin: 0; }
+  .slide-handoff .env-card, .slide-handoff .action-card {
+    padding: 1em;
+    position: relative;
+  }
+  .slide-handoff .env-card + .env-card::before {
+    content: '→';
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    transform: translateY(-50%);
+    width: 1.6em;
+    text-align: center;
+    font-size: 1.4em;
+    color: var(--c-muted);
+  }
+  .slide-handoff .env-card strong { font-size: 1.6em; }
+  .slide-handoff .action-grid { gap: 0.8em; }
+  .slide-handoff .action-card p { font-size: 0.92em; }
+  .slide-handoff .action-card:first-child { border-top: 3px solid #34d399; }
+  .slide-handoff .action-card:last-child { border-top: 3px solid #fbbf24; }
+  .slide-handoff .handoff-question { color: var(--waste-color); font-weight: 650; }
+  .slide-handoff .waste-number { color: #bef4ea; font-size: 0.75em; }
 
   /* CLOSING SLIDE */
   .slide-close {
@@ -759,7 +817,10 @@ slides.push(buildOverview());
 // Slides 2-9 — Wastes
 WASTES.forEach((w, i) => slides.push(buildWaste(w, i)));
 
-// Slide 10 — Close
+const handoffIndex = slides.length;
+slides.push(buildHandoff());
+
+// Closing slide
 slides.push(buildClose());
 
 slides.forEach(s => kiosk.appendChild(s));
@@ -772,6 +833,7 @@ function buildTitle() {
     <h1 class="title-main">The 8 Wastes</h1>
     <p class="title-sub">Every day, in every process, waste is consuming time, money, and energy that could be creating value. Learn to see it.</p>
     <p class="title-stat">Manufacturing &nbsp;·&nbsp; Distribution &nbsp;·&nbsp; Office</p>
+    <a href="#ninth-waste" class="handoff-link">The Ninth Waste · The Handoff →</a>
   `;
   return el;
 }
@@ -841,6 +903,43 @@ function buildWaste(w, i) {
   return el;
 }
 
+function buildHandoff() {
+  const el = document.createElement('div');
+  el.className = 'slide slide-waste slide-handoff';
+  el.innerHTML = `
+    <div class="waste-sidebar">
+      <div class="waste-big-letter" aria-hidden="true">9</div>
+      <div class="waste-letter-front" aria-hidden="true">9</div>
+      <div class="waste-name-sidebar">The Handoff</div>
+      <div class="waste-number">Beyond DOWNTIME</div>
+    </div>
+    <div class="waste-main">
+      <div>
+        <div class="env-label">The Ninth Waste · Digital Motion</div>
+        <h2>Who counted the parts?</h2>
+      </div>
+      <p>One person did. Then we built jobs around moving that count from one screen to the next.</p>
+      <div class="env-grid">
+        <div class="env-card"><div class="env-label">Receiving counts</div><strong>96 parts</strong></div>
+        <div class="env-card"><div class="env-label">Clerk emails</div><strong>96 parts</strong></div>
+        <div class="env-card"><div class="env-label">Planner retypes</div><strong>96 parts</strong></div>
+      </div>
+      <div class="action-grid">
+        <div class="action-card">
+          <div class="action-label fix">Let the data move</div>
+          <p>Record who counted, when and how many. Let AI match the receipt to the order and pass verified data straight through.</p>
+        </div>
+        <div class="action-card">
+          <div class="action-label spot">Keep people in the loop</div>
+          <p>Invoice says 100? Ask the buyer to check the difference. Keep required approvals and a record of the decision.</p>
+        </div>
+      </div>
+      <p class="handoff-question">Which handoff on your shift adds a decision? Which just adds a copy?</p>
+    </div>
+  `;
+  return el;
+}
+
 function buildClose() {
   const el = document.createElement('div');
   el.className = 'slide slide-close';
@@ -883,11 +982,14 @@ function updateCount() {
 
 function show(idx) {
   const prev = slides[current];
+  prev.inert = true;
   prev.classList.remove('active');
   prev.classList.add('exit');
   setTimeout(() => prev.classList.remove('exit'), 600);
 
   current = ((idx % slides.length) + slides.length) % slides.length;
+  slides[current].inert = false;
+  slides[current].classList.remove('exit');
   slides[current].classList.add('active');
   updateCount();
   startTimer();
@@ -920,6 +1022,7 @@ function startTimer() {
 document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === ' ') go(1);
   if (e.key === 'ArrowLeft') go(-1);
+  if (e.key === '9') show(handoffIndex);
   if (e.key === 'f' || e.key === 'F') toggleFS();
 });
 
@@ -941,7 +1044,13 @@ function toggleFS() {
 }
 
 // Init
-slides[0].classList.add('active');
+document.querySelector('.handoff-link').addEventListener('click', e => {
+  e.preventDefault();
+  show(handoffIndex);
+});
+current = location.hash === '#ninth-waste' ? handoffIndex : 0;
+slides.forEach((slide, i) => { slide.inert = i !== current; });
+slides[current].classList.add('active');
 updateCount();
 startTimer();
 </script>
