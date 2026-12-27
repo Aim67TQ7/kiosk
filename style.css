@@ -79,3 +79,12 @@ dialog select{margin-bottom:8px}
 .content{overflow-wrap:anywhere}
 @media(max-width:1080px){body{grid-template-columns:310px 1fr}aside{display:none;position:fixed;inset:0 auto 0 0;width:260px;z-index:4;box-shadow:15px 0 60px #122e3040}body.menu aside{display:flex}.mobile{display:inline-flex}.brand button{width:auto;margin-left:auto}.back{display:none}header{padding:0 12px}}
 @media(max-width:760px){body{display:block}.mailbox,main{height:100dvh}body:not(.reading) main,body.reading .mailbox{display:none}.back{display:inline-flex;margin-right:auto}main header{gap:2px;min-height:60px}main header button{padding:8px}main header button svg{display:none}.back svg{display:block}.scroll{padding:24px 17px 60px}article p{margin-left:0}.sub{flex-wrap:wrap}.summary{padding:13px}article .sub{font-size:0}.reply .solid{margin-left:0}}
+.role{margin:24px 0 12px;padding:19px;background:#fff6e6;border:1px solid #f3dfb8;border-radius:12px;line-height:1.55;color:#653e12}
+.role p{margin:10px 0}
+.role .flex{flex-wrap:wrap}
+.role button{background:white;border:1px solid #edd2a2}
+.role .owner{border-top:1px solid #edd2a2;padding-top:10px;white-space:pre-wrap}
+[data-op=box-Roles] span:last-child{background:#ffda99;color:#43331f;padding:2px 6px;border-radius:6px}
+@media(max-height:820px){aside{padding-top:16px}.brand{padding-bottom:16px}aside button,aside a{padding:8px 10px}aside h3{margin-top:15px}.bottom{padding-top:8px}}
+.smallnav{display:none}
+@media(max-width:1080px){.smallnav{display:flex;justify-content:space-evenly;gap:2px;margin:0 4px 10px;color:#155f51}.smallnav>*{font-size:12px;padding:8px 5px;background:#eff8f3}}

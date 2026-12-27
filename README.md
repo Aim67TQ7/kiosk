@@ -1,5 +1,13 @@
 # Postomega
 
+![You built one automation. How many jobs did you inherit?](cover.png)
+
+[Try the fictional inbox](https://postomega-i4d5.netlify.app/) · [The Ninth Waste](https://postomega-i4d5.netlify.app/story) · [Explore new roles](https://postomega-i4d5.netlify.app/#roles)
+
+**You built one automation. When did you become the support desk, trainer and data steward?**
+
+Open **New roles** to see requests for recurring work, quote the request that triggered a match, write an ownership plan or draft a question about scope. These are suggestions for review. Nothing is assigned automatically. Simple English-language rules look at the latest incoming message and recent context. They can miss indirect requests or flag work you already own.
+
 One inbox for decisions that span channels. Start with the synthetic PO 7821 example. Receiving reports 96 parts in Slack, the supplier invoices 100 in Outlook, and Teams asks for a decision. Postomega surfaces the four-part discrepancy for a buyer to check.
 
 ## Run locally

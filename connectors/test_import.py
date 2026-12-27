@@ -30,6 +30,7 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(sent['thread'],reply['thread'])
         self.assertNotEqual(sent['id'],reply['id'])
         self.assertTrue(sent['outgoing'])
+        self.assertNotIn('first@example.org', json.dumps(sent))
         self.assertEqual(sent['body'],'Is it ready?')
         self.assertEqual(sent['time'],'2025-04-01T09:00:00+00:00')
 
@@ -52,7 +53,8 @@ class ImportTests(unittest.TestCase):
         self.assertTrue(a['outgoing'])
         item={'id':'1','conversationId':'C','body':{'content':'go'},'receivedDateTime':'2026-01-01T00:00:00Z'}
         b,=inbox.graph([item],'Outlook','Inbox',set())
-        self.assertEqual(b['thread'],'Outlook:C')
+        self.assertTrue(b['thread'].startswith('Outlook:'))
+        self.assertNotEqual(b['thread'], 'Outlook:C')
 
     @patch('import_inbox.read_api')
     def test_read_only_snapshot(self,api):
@@ -61,6 +63,13 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(next(inbox.live('Gmail',True,set()))['sender'],'Mika')
         self.assertEqual(next(inbox.live('Teams','room',set()))['sender'],'Lee')
         self.assertEqual(next(inbox.live('Slack','team',set()))['sender'],'U1')
+
+    @patch('import_inbox.live')
+    def test_live_requires_complete_switch(self, live):
+        with patch.object(sys, 'argv', ['import_inbox.py', '--live-g']), patch('sys.stderr'):
+            with self.assertRaises(SystemExit):
+                inbox.main()
+        live.assert_not_called()
 
     def test_end_to_end(self):
         with tempfile.TemporaryDirectory() as d:

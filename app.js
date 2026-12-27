@@ -13,8 +13,8 @@ const channel=s=>'<span class="channel" title="'+s+'"><svg viewBox="0 0 24 24">'
 const button=(op,label,ic='',cl='')=>'<button class="'+cl+'" data-op="'+op+'">'+(ic?icon(ic):'')+esc(label)+'</button>'
 const logo='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M2 26h10C-6 8 20-6 28 10q4 8-8 16h10M4 8l12 10L28 8"/></svg>'
 const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname)||location.protocol==='file:'
-const storeKey='postomega-sample-v2'
-const folders={Inbox:'inbox',Waiting:'clock-3',Drafts:'file-pen-line',Done:'check-check'}
+const storeKey='postomega-sample-v3'
+const folders={Inbox:'inbox',Roles:'layers-3',Waiting:'clock-3',Drafts:'file-pen-line',Done:'check-check'}
 let box='Inbox',filter='',current='',order='Priority',state,threads=[],timer
 const groups=()=>new Map(state.groups)
 function reset(data){
@@ -22,10 +22,10 @@ function reset(data){
  box='Inbox';filter='';current='';$('#query').value=''
 }
 function save(){
- if(state.sample)try{localStorage.setItem(storeKey,JSON.stringify(state))}catch{}
+ if(local&&state.sample)try{localStorage.setItem(storeKey,JSON.stringify(state))}catch{}
 }
 reset()
-try{const old=JSON.parse(localStorage.getItem(storeKey));if(old?.sample===true)state=old}catch{}
+if(local)try{const old=JSON.parse(localStorage.getItem(storeKey));if(old?.sample===true)state=old}catch{}
 function toast(v){
  clearTimeout(timer);$('#toast').textContent=v;timer=setTimeout(()=>$('#toast').textContent='',3500)
 }
@@ -40,17 +40,17 @@ function rebuild(){
  threads=Array.from(buckets,([id,ms])=>{
   ms.sort((a,b)=>Date.parse(a.time)-Date.parse(b.time))
   const meta=state.meta['t:'+id]||={},last=ms.at(-1)
-  const mismatch=quantityCheck(ms)
+  const mismatch=quantityCheck(ms),role=ownershipFor(ms)
   const info={...(meta.ai||analyzeThread(ms)),...(mismatch||{})}
   const waiting=meta.wait??info.waiting
   const due=waiting&&meta.due&&Date.parse(meta.due)<=Date.now()
   const folder=state.done.includes(id)?'Done':waiting&&!due?'Waiting':'Inbox'
   const high=!!mismatch||!!due||info.priority==='High'
-  return {id,ms,meta,mismatch,last,info,folder,high,due,title:ms[0].subject||last.sender,sources:[...new Set(ms.map(m=>m.source))]}
+  return {id,ms,meta,role,mismatch,last,info,folder,high,due,title:ms[0].subject||last.sender,sources:[...new Set(ms.map(m=>m.source))]}
  })
  threads.sort((a,b)=>(order==='Priority'&&Number(b.high)-Number(a.high))||Date.parse(b.last.time)-Date.parse(a.last.time))
 }
-function inBox(t,k){return k==='Drafts'?t.meta.draft?.trim():t.folder===k}
+function inBox(t,k){return k==='Roles'?!!t.role:k==='Drafts'?t.meta.draft?.trim():t.folder===k}
 function visible(){
  const q=$('#query').value.trim().toLowerCase()
  return threads.filter(t=>inBox(t,box)&&(!filter||t.sources.includes(filter))&&(!q||t.ms.some(m=>[m.body,m.subject,m.sender,m.source].some(s=>s.toLowerCase().includes(q)))))
@@ -58,28 +58,32 @@ function visible(){
 function nav(){
  const btn=(op,label,html,num,on)=>'<button data-op="'+op+'" class="'+(on?'on':'')+'">'+html+label+'<span>'+num+'</span></button>'
  $('#side').innerHTML='<div class="brand">'+logo+'Postomega'+button('menu','×','','mobile')+'</div>'+
- Object.entries(folders).map(([k,v])=>btn('box-'+k,k,icon(v),threads.filter(t=>inBox(t,k)).length,box===k)).join('')+
+ Object.entries(folders).map(([k,v])=>btn('box-'+k,k==='Roles'?'New roles':k,icon(v),threads.filter(t=>inBox(t,k)).length,box===k)).join('')+
  '<h3>Channels</h3>'+Object.keys(providers).map(s=>btn('source-'+s,s,channel(s),threads.filter(t=>inBox(t,box)&&t.sources.includes(s)).length,filter===s)).join('')+
- '<div class="bottom">'+(local?button('import','Import messages','import'):'<a href="postomega.zip" download>'+icon('download')+'Get local version</a>')+button('settings','Workspace','settings-2')+
+ '<div class="bottom"><a href="story.html">'+icon('line-chart')+'The Ninth Waste</a><a href="https://github.com/Aim67TQ7/kiosk/tree/postomega" target="_blank" rel="noopener noreferrer">'+icon('arrow-up-right')+'GitHub source</a>'+(local?button('import','Import messages','import'):'<a href="postomega.zip" download>'+icon('download')+'Get local version</a>')+button('settings','Workspace','settings-2')+
  '<div class="account"><span class="avatar c3">'+icon('shield-check')+'</span><div>'+(state.sample?'Demo inbox':'Local inbox')+'<small>'+(state.sample?'Fictional messages':'In memory only')+'</small></div></div></div>'
 }
 function stamp(m){
  const d=new Date(m.time)
  return '<time title="'+esc(d.toLocaleString())+'">'+(d.toDateString()===new Date().toDateString()?d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):d.toLocaleDateString([],{month:'short',day:'numeric'}))+'</time>'
 }
+function responsibility(t){
+ if(!t.role)return ''
+ return '<section class="role"><strong class="flex">'+icon('layers-3')+'Possible new role · '+esc(t.role.role)+'</strong><p>“'+esc(t.role.trigger)+'”</p><p>'+esc(t.role.next)+'</p><div class="flex">'+button('owner',t.meta.owner?'Edit plan':'Review ownership','pencil')+button('clarify','Draft a question','corner-up-left')+'</div>'+(t.meta.owner?'<p class="owner">Your plan · '+esc(t.meta.owner)+'</p>':'')+'</section>'
+}
 function render(){
  save();rebuild();nav()
  const list=visible()
  if(!list.some(t=>t.id===current)) current=list[0]?.id||''
- $('#view').textContent=filter||box
+ $('#view').textContent=filter||(box==='Roles'?'New roles':box)
  $('#sort').innerHTML=icon('list-filter')+order
- $('#list').innerHTML=list.map((t,i)=>'<button data-op="open-'+i+'" class="row '+(current===t.id?'selected':'')+'"><span class="flex">'+channel(t.last.source)+'<span class="from">'+esc(t.last.sender)+'</span>'+(t.high?'<span class="high">'+(t.due?'Due':'High')+'</span>':'')+stamp(t.last)+'</span><strong>'+esc(t.title)+'</strong><span class="preview">'+esc((box==='Drafts'?t.meta.draft:t.last.body).slice(0,145))+'</span></button>').join('')||'<div class="empty">No conversations here.'+button('all','Show inbox')+'</div>'
+ $('#list').innerHTML=list.map((t,i)=>'<button data-op="open-'+i+'" class="row '+(current===t.id?'selected':'')+'"><span class="flex">'+channel(t.last.source)+'<span class="from">'+esc(t.last.sender)+'</span>'+(t.high?'<span class="high">'+(t.due?'Due':'High')+'</span>':'')+stamp(t.last)+'</span><strong>'+esc(box==='Roles'?t.role.role:t.title)+'</strong><span class="preview">'+esc((box==='Drafts'?t.meta.draft:t.last.body).slice(0,145))+'</span></button>').join('')||'<div class="empty">No conversations here.'+button('all','Show inbox')+'</div>'
  const t=list.find(t=>t.id===current)
  if(!t){$('main').innerHTML='<div class="empty">Choose a conversation to review.</div>';document.body.classList.remove('reading');return}
  const linked=new Set(t.ms.map(m=>m.thread)).size>1
  $('main').innerHTML='<header>'+button('back','Back','arrow-left','mobile back')+button('link','Link','link-2')+(linked?button('unlink','Split','unlink-2'):'')+button('wait',t.folder==='Waiting'?'Return':'Follow up','clock-3')+button('done',t.folder==='Done'?'Reopen':'Done','check','solid')+'</header>'+
  '<div class="scroll"><div class="content"><h2>'+esc(t.title)+'</h2><div class="flex sub">'+t.sources.map(channel).join('')+t.ms.length+' message'+(t.ms.length===1?'':'s')+' · '+t.sources.length+' channel'+(t.sources.length===1?'':'s')+(t.meta.due?' · Follow up '+esc(new Date(t.meta.due).toLocaleString()):'')+'</div>'+
- '<div class="summary"><div class="flex"><strong class="flex">'+icon('sparkles')+(t.mismatch?'Quantity mismatch':t.meta.ai?'Local AI summary':'At a glance')+'</strong>'+(local&&!t.mismatch?button('ai','Use local AI'):'')+'</div><p>'+esc(t.info.summary)+'</p><small>'+esc(t.info.action)+'</small></div>'+
+ responsibility(t)+(t.role&&!t.mismatch&&!t.meta.ai?'':'<div class="summary"><div class="flex"><strong class="flex">'+icon('sparkles')+(t.mismatch?'Quantity mismatch':t.meta.ai?'Local AI summary':'At a glance')+'</strong>'+(local&&!t.mismatch?button('ai','Use local AI'):'')+'</div><p>'+esc(t.info.summary)+'</p><small>'+esc(t.info.action)+'</small></div>')+
  t.ms.map(m=>'<article><div class="flex"><span class="avatar c'+m.sender.length%4+'">'+esc(m.sender.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase())+'</span><strong>'+esc(m.sender)+'</strong><span class="sub">'+channel(m.source)+m.source+'</span>'+stamp(m)+'</div>'+(m.subject&&m.subject!==t.title?'<p class="sub">'+esc(m.subject)+'</p>':'')+'<p>'+esc(m.body)+'</p></article>').join('')+
  '<div class="reply"><strong class="flex">'+icon('corner-up-left')+'Reply draft</strong><textarea aria-label="Reply draft" placeholder="Write a reply for review…"></textarea><div class="flex">'+button('suggest','Suggest reply','sparkles')+button('copy','Review & copy','clipboard-check','solid')+'</div></div></div></div>'
  const input=$('textarea')
@@ -108,12 +112,12 @@ document.addEventListener('click',async e=>{
  if(op==='back'){document.body.classList.remove('reading');return}
  if(op.startsWith('open-')){current=visible()[+op.slice(5)].id;document.body.classList.add('reading');render();return}
  if(op.startsWith('box-')||op==='all'){
-  box=op==='all'?'Inbox':op.slice(4);filter='';$('#query').value='';current='';render();return
+  box=op==='all'?'Inbox':op.slice(4);history.replaceState(null,'',box==='Roles'?'#roles':'#inbox');filter='';$('#query').value='';current='';render();return
  }
  if(op.startsWith('source-')){filter=filter===op.slice(7)?'':op.slice(7);current='';render();return}
  if(op==='sort'){order=order==='Priority'?'Recent':'Priority';render();return}
  if(op==='settings'){
-  modal('<h2>Workspace</h2><p>'+(state.sample?'These messages are fictional. Edits to this demo are stored in this browser.':'Imported messages and edits are in memory only. Refreshing clears them.')+'</p><p>Postomega uses local rules for priority and suggested replies. Nothing is sent to a recipient.'+(local?' Optional AI runs through Ollama on this computer.':' Download the local version for imports and optional AI.')+'</p>'+button('reset',state.sample?'Reset demo':'Clear inbox and return to demo','undo-2'));return
+  modal('<h2>Workspace</h2><p>'+(state.sample?(local?'These messages are fictional. Edits to this demo are stored in this browser.':'Fictional messages only. Refresh to clear your edits. Do not enter sensitive information.'):'Imported messages and edits are in memory only. Refreshing clears them.')+'</p><p>Postomega uses local rules for priority and suggested replies. Nothing is sent to a recipient.'+(local?' Optional AI runs through Ollama on this computer.':' Download the local version for imports and optional AI.')+'</p>'+button('reset',state.sample?'Reset demo':'Clear inbox and return to demo','undo-2'));return
  }
  if(op==='reset'){
   if(!confirm('Discard current changes and load the sample inbox?'))return
@@ -132,7 +136,15 @@ document.addEventListener('click',async e=>{
   };return
  }
  if(!t)return
- if(op==='done'){
+ if(op==='owner'){
+  modal('<h2>Review ownership</h2><p>Who will own this work, for how long, and who covers exceptions? This note stays in your inbox. It does not assign anyone.</p><textarea maxlength="400" aria-label="Ownership plan" placeholder="Pilot only through Friday. Ask operations to name a primary and backup."></textarea>'+button('saveplan','Save plan','check','solid'))
+  $('dialog textarea').value=t.meta.owner||''
+ }else if(op==='saveplan'){
+  t.meta.owner=$('dialog textarea').value.trim();dialog.close();render()
+ }else if(op==='clarify'){
+  replaceDraft(t,'Before I take on '+t.role.role.toLowerCase()+', can we agree on the scope, who owns it after launch, and who covers exceptions?')
+  $('main textarea').scrollIntoView({block:'center'})
+ }else if(op==='done'){
   state.done=t.folder==='Done'?state.done.filter(id=>id!==current):[...state.done,current]
   t.meta.wait=false;t.meta.due=null;render()
  }else if(op==='wait'){
@@ -179,6 +191,14 @@ document.addEventListener('click',async e=>{
 $('#lookup').insertAdjacentHTML('afterbegin',icon('search'))
 $('header .mobile').innerHTML=icon('menu')
 $('#query').oninput=render
+function openRoles(){
+ if(location.hash==='#roles'){
+  box='Roles';current='';filter='';$('#query').value=''
+  document.body.classList.add('reading')
+ }
+}
+openRoles()
+window.addEventListener('hashchange',()=>{openRoles();render()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('menu')})
 setInterval(()=>{if(!$('dialog').open&&threads.some(t=>t.folder==='Waiting'&&t.meta.due&&Date.parse(t.meta.due)<=Date.now()))render()},30000)
 render()

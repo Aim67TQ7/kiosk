@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:11434; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Postomega · Unified inbox</title>
+<meta name="description" content="An offline inbox for the decisions and unexpected responsibilities that follow an AI build. Explore the Ninth Waste in a fictional shift.">
+<meta property="og:title" content="Postomega · Who owns the handoff?">
+<meta property="og:description" content="You built an automation. Did you also become its support desk?">
+<meta property="og:image" content="https://postomega-i4d5.netlify.app/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Postomega · Who owns the handoff?</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,6 +17,7 @@
 <div class="mailbox">
 <header><button data-op="menu" class="mobile" aria-label="Show folders"></button><h1 id="view"></h1><button data-op="sort" id="sort"></button></header>
 <label id="lookup"><input type="search" id="query" placeholder="Search conversations" aria-label="Search conversations"></label>
+<nav class="smallnav"><button data-op="box-Inbox">Inbox</button><button data-op="box-Roles">New roles</button><a href="story.html">The Ninth Waste</a></nav>
 <div id="list"></div>
 </div>
 <main></main>
@@ -20,5 +26,6 @@
 <script src="assets/icons.js"></script>
 <script src="demo.js"></script>
 <script src="intelligence.js"></script>
+<script src="ownership.js"></script>
 <script src="app.js"></script>
 </body></html>

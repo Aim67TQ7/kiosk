@@ -50,9 +50,11 @@ def message(source, who, subject, body, stamp, thread, key, me, address=''):
         stamp = stamp.replace(tzinfo=timezone.utc)
     iso = stamp.astimezone(timezone.utc).isoformat()
     uid = hashlib.sha256(json.dumps([source, key or [who, iso, subject, body]]).encode()).hexdigest()
+    # Thread identifiers can include personal email addresses or provider IDs.
+    group = hashlib.sha256((thread or uid).encode()).hexdigest()[:24]
     return dict(id=source.lower() + '-' + uid[:24], source=source, sender=who or 'Unknown',
                 subject=subject or '(no subject)', body=body.strip(), time=iso,
-                thread=source + ':' + (thread or uid), outgoing=any(
+                thread=source + ':' + group, outgoing=any(
                     name.casefold() in me for name in (who, address) if name))
 
 
@@ -209,7 +211,7 @@ def live(source, target, me):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sources = ['Gmail', 'Outlook', 'Slack', 'WhatsApp', 'Teams']
     for source in sources:
         parser.add_argument('--' + source.lower(), action='append', type=Path, metavar='FILE', default=[])

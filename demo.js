@@ -1,6 +1,10 @@
 // Entirely fictional. An explicit shared thread ID joins related messages.
 function examples(){
  const rows=[
+ ['pilot','Gmail','You','Who covers the intake automation?','The pilot is ready. I built the intake automation to pull order numbers out of email. Exceptions go to the buyer.',84],
+ ['pilot','Slack','Nina Brooks','Support after launch','You built the intake automation for the pilot. Can you take over monitoring failed runs and be on call after launch?',4],
+ ['train','Teams','Miles Chen','New hire onboarding','You built the receiving assistant. Can you train every new hire on it from now on?',37],
+ ['feed','Outlook','Jon Bell','Supplier feed checks','You built the PO matching workflow. Can you own data quality for the supplier feed every week?',59],
  ['receipt','Slack','Avery Cole','PO 7821 · Receiving discrepancy','Received 96 parts on PO 7821. I counted twice and attached the signed receipt to the order.',42],
  ['receipt','Outlook','Jon Bell','PO 7821 · Invoice received','Invoice lists 100 parts for PO 7821. The supplier is asking for payment today.',18],
  ['receipt','Teams','Avery Cole','PO 7821 · Buyer review','Can you review the discrepancy before noon? I’m waiting for your decision before releasing the invoice.',1],

@@ -37,4 +37,4 @@ python3 connectors/import_inbox.py --live-outlook --me me@example.org --output ~
 python3 -m unittest discover -s connectors
 ```
 
-The output array contains id, source, sender, subject, body, time (ISO 8601 UTC), thread and outgoing. Repeated IDs are combined in one run. Input is processed in memory, so use manageable excerpts.
+The output array contains id, source, sender, subject, body, time (ISO 8601 UTC), thread and outgoing. Thread keys are pseudonymous to avoid copying raw email message IDs and provider conversation IDs into the JSON. Names, subjects and bodies can still contain sensitive information. Repeated IDs are combined in one run. Input is processed in memory, so use manageable excerpts.
