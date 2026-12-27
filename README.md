@@ -12,7 +12,7 @@ Edit the sample text in `slides` and the 20-second interval in `intervalMs`. The
 
 ## Install the skill
 
-Copy the entire [kiosk-builder](skills/kiosk-builder) folder to `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. Keep the assets folder beside SKILL.md. Start a new session and try this prompt.
+[Download the skill ZIP](https://raw.githubusercontent.com/Aim67TQ7/kiosk/main/downloads/kiosk-builder.zip) and extract it. Copy the entire [kiosk-builder](skills/kiosk-builder) folder to `~/.agents/skills/` for Codex or `~/.claude/skills/` for Claude Code. Keep the assets folder beside SKILL.md. Start a new session and try this prompt.
 
 > Use kiosk-builder to make a two-slide board for a 2×2 video wall. Explain what changed on the packing line and who owns the next step. Use fictional data, check the center seams at 3840×2160 and deliver a standalone HTML file.
 
