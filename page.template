@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>LogVeil · Offline log redaction</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101416;color:#f3f4ef;margin:auto;max-width:1250px;padding:0 4%;font:16px system-ui,sans-serif}
+header,section,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:82px;border-bottom:1px solid #343b3e;font-size:23px;letter-spacing:-1px}
+b{display:flex;align-items:center;gap:10px}
+svg{width:32px;color:#bbf781}
+small,output{color:#bbf781;font:13px monospace;letter-spacing:0}
+h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.055em;margin:40px 0 10px;font-weight:600}
+p,footer{color:#b1bcbe;line-height:1.5}
+p{margin:0 0 30px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{min-width:0;border-radius:15px;border:1px solid #364043;overflow:hidden;background:#181e21}
+.bar{padding:12px 16px;background:#1e2629;height:62px;font-weight:600}
+button,input{font:inherit;color:inherit;background:#151b1e;border:1px solid #465053;border-radius:8px;padding:9px 13px}
+button{cursor:pointer;font-size:14px;font-weight:600}
+button:hover{border-color:#bbf781}
+#copy,mark{background:#bbf781;color:#152611;border-color:transparent}
+mark{border-radius:4px}
+textarea,pre{margin:0;display:block;width:100%;height:320px;font:14px/1.75 monospace;background:transparent;color:#d7e0e2;padding:18px;border:0;resize:none;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea:focus{outline-offset:-3px}
+section{margin:20px 0;flex-wrap:wrap}
+input{flex:1;min-width:200px}
+footer{border-top:1px solid #364043;padding:20px 0;font-size:14px}
+@media(max-width:760px){main{grid-template-columns:1fr}textarea,pre{height:230px}footer{align-items:start;flex-direction:column}.bar{padding:10px}button{padding:8px}}
+</style>
+<header><b><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4"><path d="M3 4h26M3 12h15m4 0h7M3 20h7m4 0h15M3 28h26"/></svg>LogVeil</b><small>● Offline · Local only</small></header>
+<h1>Share the bug. Keep the secrets.</h1>
+<p>Paste a log to mask common credentials and identifiers. Repeated values get the same label.</p>
+<main>
+<article><div class=bar><label for=raw>Original</label><div><button id=sample>Try example</button> <button id=clear>Clear</button></div></div>
+<textarea id=raw placeholder="Paste your log here…" spellcheck=false autocomplete=off autocorrect=off autocapitalize=off></textarea></article>
+<article><div class=bar>Redacted <button id=copy>Copy result</button></div><pre id=result tabindex=0 aria-label="Redacted output"></pre></article>
+</main>
+<section><label for=extra>Also mask</label><input id=extra placeholder="Exact text, separated by commas" spellcheck=false autocomplete=off><output id=count></output></section>
+<footer><span>Review before sharing. Patterns can miss sensitive information.</span><span id=status role=status></span></footer>
+<script>
+/*ENGINE*/
+const el = id=>document.getElementById(id)
+function update(){
+  const data = redact(el('raw').value, el('extra').value.split(',').map(s=>s.trim()))
+  const fragment = document.createDocumentFragment()
+  let hits=0
+  for(const part of data.parts){
+    if(part.type){
+      const node=document.createElement('mark')
+      node.textContent=part.text
+      fragment.append(node)
+      hits++
+    } else fragment.append(part.text)
+  }
+  el('result').replaceChildren(fragment)
+  el('count').textContent=hits+' masked · '+data.unique+' distinct'
+  el('status').textContent=''
+  el('copy').disabled=!data.output
+}
+el('raw').oninput=el('extra').oninput=update
+el('sample').onclick=()=>{
+  el('raw').value=`10:41:02  POST /v1/builds
+          user=lee@example.org
+          from=192.0.2.47
+
+Authorization: Bearer demo-only-1234
+
+10:41:03  ERROR 403 · missing scope
+          /home/lee/app/build.js:87
+
+10:41:05  RETRY from 192.0.2.47
+          user=lee@example.org`
+  update()
+}
+el('clear').onclick=()=>{el('raw').value=el('extra').value='';update();el('raw').focus()}
+el('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(el('result').textContent);el('status').textContent='Copied to clipboard'}
+  catch{window.getSelection().selectAllChildren(el('result'));el('status').textContent='Selected. Press Ctrl+C or ⌘C.'}
+}
+update()
+</script>
+</html>
