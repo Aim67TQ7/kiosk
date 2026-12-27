@@ -41,4 +41,4 @@ This is a pattern matcher. It can miss names, IPv6, encoded or split credentials
 
 Run `node --test test.js` and `node build.js`. The build embeds [redact.js](redact.js) in [page.template](page.template) to generate the standalone page.
 
-See [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Use synthetic logs only.
+See [release notes](CHANGELOG.md), [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Use synthetic logs only.
