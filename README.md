@@ -2,7 +2,7 @@
 
 Redact logs before you paste them into a GitHub issue, a support ticket or an AI chat. Two retries from the same IP stay linked as `<IP_1>`. A second address gets `<IP_2>`.
 
-**One HTML file. Zero dependencies. Works offline.**
+**One HTML file. Zero dependencies. Works offline.** · [MIT license](LICENSE)
 
 ![Example showing a failed request and retry with consistent labels](demo.png)
 
