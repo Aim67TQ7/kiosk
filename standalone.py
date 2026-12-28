@@ -11,4 +11,5 @@ for path in ['assets/icons.js','demo.js','intelligence.js','ownership.js','app.j
     page=page.replace(f'<script src="{path}"></script>','<script>'+read(path)+'</script>')
 for lib in ['inter','lucide']:
     page+='\n<!-- '+read(f'assets/{lib}-LICENSE.txt').replace('--','- -')+' -->'
+page=page.replace('href="audit.html"','href="https://postomega-i4d5.netlify.app/audit"')
 print(page.replace('href="story.html"','href="https://postomega-i4d5.netlify.app/story"'))

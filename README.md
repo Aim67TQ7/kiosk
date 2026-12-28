@@ -1,40 +1,56 @@
 # Postomega
 
+**You built the automation. Who agreed to be on call?**
+
+[Take the AI role audit](https://postomega-i4d5.netlify.app/audit) · [Watch the 28-second walkthrough](https://postomega-i4d5.netlify.app/demo.mp4) · [Try the inbox](https://postomega-i4d5.netlify.app/) · [See new roles](https://postomega-i4d5.netlify.app/#roles) · [Download the source ZIP](https://github.com/Aim67TQ7/kiosk/archive/refs/heads/postomega.zip)
+
+Postomega brings related messages from different channels into one conversation. It highlights decisions that need a person and flags requests that could quietly become a new job.
+
 ![You built one automation. How many jobs did you inherit?](cover.png)
 
-[Try the fictional inbox](https://postomega-i4d5.netlify.app/) · [The Ninth Waste](https://postomega-i4d5.netlify.app/story) · [Explore new roles](https://postomega-i4d5.netlify.app/#roles)
+## Try it with fictional data
 
-**You built one automation. When did you become the support desk, trainer and data steward?**
+1. **[Audit your role](https://postomega-i4d5.netlify.app/audit).** Answer five questions about the work you picked up and the hours it takes each week. Copy a conversation starter to discuss who owns it.
+2. **[Open New roles](https://postomega-i4d5.netlify.app/#roles).** Select **Production support**. Read the Slack request to monitor failed runs after launch. Choose **Review ownership** to record a plan or **Draft a question** to clarify coverage.
+3. **[Open the inbox](https://postomega-i4d5.netlify.app/)** and search for `7821`. Receiving counted 96 parts in Slack. The invoice in Outlook lists 100. Teams asks whether to release it. The buyer sees the four-part difference alongside the messages.
 
-Open **New roles** to see requests for recurring work, quote the request that triggered a match, write an ownership plan or draft a question about scope. These are suggestions for review. Nothing is assigned automatically. Simple English-language rules look at the latest incoming message and recent context. They can miss indirect requests or flag work you already own.
+## The Ninth Waste
 
-One inbox for decisions that span channels. Start with the synthetic PO 7821 example. Receiving reports 96 parts in Slack, the supplier invoices 100 in Outlook, and Teams asks for a decision. Postomega surfaces the four-part discrepancy for a buyer to check.
+Somebody had to count the parts. Why did somebody else have to carry that count from a screen to a spreadsheet to an email? I call that digital motion [the Ninth Waste](https://postomega-i4d5.netlify.app/story).
+
+Now imagine you automate the handoff. By Friday you’re watching failed runs, cleaning up supplier data and training the next shift. The original copy job disappeared. Three new responsibilities landed in your inbox. Postomega gives you the exact request to bring to the conversation about who should do that work.
 
 ## Run locally
 
-Extract the project and open index.html, or run the following inside the project folder, then open http://127.0.0.1:8765 in a modern browser.
+Extract the [branch ZIP](https://github.com/Aim67TQ7/kiosk/archive/refs/heads/postomega.zip) and open `index.html` in a modern browser. No build step or model is required. Or clone just this branch and run a local server with Python 3.10 or later.
 
-    python3 -m http.server 8765 --bind 127.0.0.1
+```sh
+git clone --single-branch --branch postomega https://github.com/Aim67TQ7/kiosk.git postomega
+cd postomega
+python3 -m http.server 8765 --bind 127.0.0.1
+```
 
-Use a dedicated project folder. Never serve a folder containing your exports or credentials.
-
-1. Click a channel or search by sender, subject or body. Click the same channel again to undo the filter.
-2. Link two conversations to read them together. Split restores their original threads. The sample links are preconfigured. Imported threads require manual linking across sources.
-3. Use Follow up to move work into Waiting. Due items return to the inbox within 30 seconds while the app is open. This is an in-app reminder only.
-4. Suggest a reply, edit it, and choose Review & copy. Paste into the correct original conversation yourself. Nothing is sent automatically.
+Open [localhost](http://127.0.0.1:8765/). Keep your message exports and credentials outside the served directory.
 
 ## Bring your own messages
 
-See [connectors](connectors/README.md) to create a local JSON file from Gmail, Outlook, Slack, WhatsApp or Teams. Select **Import messages** in the local version. Limit 5,000 messages and 10 MB per file. This is a read-only snapshot viewer. No continuous sync or writeback. WhatsApp supports text exports only.
+Use the [import tools](connectors/README.md) to convert authorized Gmail, Outlook, Slack, Teams or WhatsApp exports into a local JSON file. Select **Import messages** in the local app. The limit is 5,000 messages and 10 MB per file. WhatsApp accepts text exports only.
 
-Sample edits persist in browser storage where supported. Never type private information into the sample inbox. Imported workspaces, including drafts and reminders, are memory-only and will be lost on reload. Keep plaintext exports outside the source folder. Use only data you are authorized to process.
+- **Imports are snapshots.** Link related threads manually across channels. Split restores the original threads. The demo starts with sample links already in place.
+- **Review before replying.** Edit the suggestion, select **Review & copy** and paste it into the original channel yourself. Postomega never sends a message, assigns a job or approves a transaction.
+- **Reminders run in the open app.** Follow up moves a conversation to Waiting. Due items return to the inbox within 30 seconds while the app is running.
+- **Keep private information local.** Use fictional data on the hosted site. The local demo can save sample edits in browser storage. Imported messages, drafts and reminders stay in memory and disappear on reload. Export files on disk are plaintext.
 
-## Analysis
+## How it works
 
-The default rules run offline. The quantity check looks for a shared numeric PO and explicit matching units in one linked conversation, e.g. “Received 96 parts on PO 7821” and “Invoice lists 100 parts for PO 7821”. It shows the first discrepancy using the latest matching pair per PO and unit. It cannot reconcile separate lines, partial shipments or corrections reliably. Confirm every flag against original records. Marking a conversation done does not approve a transaction.
+English-language rules look for a recurring request in the latest incoming message and a reference to automation in recent context. Indirect requests may be missed and existing responsibilities may be flagged. Check the quoted text before deciding.
 
-Optional local AI requires a running Ollama server and the llama3.2 model. Run `ollama pull llama3.2` and use the loopback web address above. On an ordinary conversation select **Use local AI**. Confirm to pass recent messages to the local model. Review its output for mistakes. Explicit quantity conflicts take precedence over generative summaries.
+The quantity check compares explicit counts with a shared numeric purchase order and matching units in a linked conversation. It shows the first discrepancy using the latest matching pair per order and unit. Check the original records for partial shipments, corrections and separate line items.
 
-## Tests and credits
+Optional AI summaries use a local Ollama server. Run `ollama pull llama3.2`, start Ollama and open the local server above. On an ordinary conversation, select **Use local AI** and confirm before sharing recent messages with the model. Verify its summary. Quantity conflicts take priority.
 
-Run `node --test tests/*.js` and `python3 -m unittest discover -s connectors`. Tests use fictional messages and mock network responses. Browser assets include Inter and Lucide icons under the licenses in assets/. Service names identify compatible imports and do not imply affiliation.
+## Project and tests
+
+Postomega lives on the [postomega branch](https://github.com/Aim67TQ7/kiosk/tree/postomega) of [Aim67TQ7/kiosk](https://github.com/Aim67TQ7/kiosk). GitHub counts stars for the entire kiosk repository across all branches.
+
+Run `node --test tests/*.js` and `python3 -m unittest discover -s connectors` from the project folder. Tests use fictional messages and mock network responses. Inter and Lucide licenses are in `assets/`. Service names identify compatible imports and do not imply affiliation.

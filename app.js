@@ -60,7 +60,7 @@ function nav(){
  $('#side').innerHTML='<div class="brand">'+logo+'Postomega'+button('menu','×','','mobile')+'</div>'+
  Object.entries(folders).map(([k,v])=>btn('box-'+k,k==='Roles'?'New roles':k,icon(v),threads.filter(t=>inBox(t,k)).length,box===k)).join('')+
  '<h3>Channels</h3>'+Object.keys(providers).map(s=>btn('source-'+s,s,channel(s),threads.filter(t=>inBox(t,box)&&t.sources.includes(s)).length,filter===s)).join('')+
- '<div class="bottom"><a href="story.html">'+icon('line-chart')+'The Ninth Waste</a><a href="https://github.com/Aim67TQ7/kiosk/tree/postomega" target="_blank" rel="noopener noreferrer">'+icon('arrow-up-right')+'GitHub source</a>'+(local?button('import','Import messages','import'):'<a href="postomega.zip" download>'+icon('download')+'Get local version</a>')+button('settings','Workspace','settings-2')+
+ '<div class="bottom"><a href="audit.html">'+icon('list-filter')+'AI role audit</a><a href="story.html">'+icon('line-chart')+'The Ninth Waste</a><a href="'+(local?'https://github.com/Aim67TQ7/kiosk/tree/postomega':'/github')+'" target="_blank" rel="noopener noreferrer">'+icon('arrow-up-right')+'GitHub source</a>'+(local?button('import','Import messages','import'):'<a href="postomega.zip" download>'+icon('download')+'Get local version</a>')+button('settings','Workspace','settings-2')+
  '<div class="account"><span class="avatar c3">'+icon('shield-check')+'</span><div>'+(state.sample?'Demo inbox':'Local inbox')+'<small>'+(state.sample?'Fictional messages':'In memory only')+'</small></div></div></div>'
 }
 function stamp(m){
@@ -69,7 +69,7 @@ function stamp(m){
 }
 function responsibility(t){
  if(!t.role)return ''
- return '<section class="role"><strong class="flex">'+icon('layers-3')+'Possible new role · '+esc(t.role.role)+'</strong><p>“'+esc(t.role.trigger)+'”</p><p>'+esc(t.role.next)+'</p><div class="flex">'+button('owner',t.meta.owner?'Edit plan':'Review ownership','pencil')+button('clarify','Draft a question','corner-up-left')+'</div>'+(t.meta.owner?'<p class="owner">Your plan · '+esc(t.meta.owner)+'</p>':'')+'</section>'
+ return '<section class="role"><strong class="flex">'+icon('layers-3')+'Possible new role · '+esc(t.role.role)+'</strong><p>“'+esc(t.role.trigger)+'”</p><p>'+esc(t.role.next)+'</p><div class="flex">'+button('owner',t.meta.owner?'Edit plan':'Review ownership','pencil')+button('clarify','Draft a question','corner-up-left')+'<a href="audit.html">Audit my roles ↗</a></div>'+(t.meta.owner?'<p class="owner">Your plan · '+esc(t.meta.owner)+'</p>':'')+'</section>'
 }
 function render(){
  save();rebuild();nav()
