@@ -8,9 +8,7 @@ Turn a shift note, training brief or announcement into an offline display for a 
 
 The [Ninth Waste slide](https://kiosk-8wastes.gp3.app/#ninth-waste) asks why three people have to carry the same count from receiving to accounting. [Postomega](https://github.com/Aim67TQ7/kiosk/tree/postomega) follows that count into an inbox, where a buyer has to reconcile 96 parts received with 100 invoiced.
 
-Built the automation and ended up on call? [Take the five-question AI role audit](https://postomega-i4d5.netlify.app/audit) to estimate the time you spend on new duties and draft a conversation about who owns them. [Watch the 28-second walkthrough](https://postomega-i4d5.netlify.app/demo.mp4).
-
-For troubleshooting, [LogVeil](https://github.com/Aim67TQ7/kiosk/tree/logveil) masks common sensitive values in logs before you share them. Both companion projects live on separate branches. GitHub stars apply to this whole repository.
+For troubleshooting, [LogVeil](https://github.com/Aim67TQ7/kiosk/tree/logveil) masks common sensitive values in logs before you share them. Both companion projects live on separate branches.
 
 ## Try the example
 
